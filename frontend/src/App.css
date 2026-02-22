@@ -1,0 +1,112 @@
+ @import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+ 
+ *{
+    font-family: 'Poppins', sans-serif;
+ }
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }
+
+ @keyframes slideUp {
+     from {
+         opacity: 0;
+         transform: translateY(20px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ @keyframes dropdown {
+     from {
+         opacity: 0;
+         transform: scaleY(0.8);
+         transform-origin: top;
+     }
+
+     to {
+         opacity: 1;
+         transform: scaleY(1);
+         transform-origin: top;
+     }
+ }
+
+ @keyframes modalSlideUp {
+     from {
+         opacity: 0;
+         transform: translateY(30px) scale(0.95);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0) scale(1);
+     }
+ }
+
+ @keyframes scale {
+     0% {
+         transform: scale(0);
+     }
+
+     50% {
+         transform: scale(1.2);
+     }
+
+     100% {
+         transform: scale(1);
+     }
+ }
+
+ .animate-fadeIn {
+     animation: fadeIn 0.3s ease-out;
+ }
+
+ .animate-slideUp {
+     animation: slideUp 0.4s ease-out;
+ }
+
+ .animate-dropdown {
+     animation: dropdown 0.2s ease-out;
+ }
+
+ .animate-modalSlideUp {
+     animation: modalSlideUp 0.3s ease-out;
+ }
+
+ .animate-scale {
+     animation: scale 0.2s ease-out;
+ }
+
+ @keyframes slideIn {
+     from {
+         opacity: 0;
+         transform: translateY(-10px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .animate-slideIn {
+     animation: slideIn 0.2s ease-out forwards;
+ }
+
+ @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                    20%, 40%, 60%, 80% { transform: translateX(5px); }
+                }
+                
+                .animate-shake {
+                    animation: shake 0.5s ease-in-out;
+                }
