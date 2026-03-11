@@ -9,23 +9,20 @@ const createAccount = async (req, res) => {
         const { accountType } = req.body;
         
         if (!req.user || !req.user._id) {
-            return res.status(401).json({ message: 'यूजर ओळखू न शकल्याने प्रवेश नाकारला' });
+            return res.status(401).json({ message: 'Access denied because the user could not be identified.' });
         }
         
         const userId = req.user._id;
 
-        // चेक करा की यूजरचे या टाइपचे खाते आधीपासून आहे का?
         const existingAccount = await Account.findOne({ userId, accountType });
         if (existingAccount) {
-            return res.status(400).json({ message: 'या प्रकारचे खाते तुमच्याकडे आधीपासूनच आहे' });
+            return res.status(400).json({ message: 'You already have this type of account.' });
         }
 
-        // युनिक अकाउंट नंबर जनरेट करा (युटिलिटी वापरून)
         const accountNumber = await generateAccountNumber();
         
         console.log('Creating account with number:', accountNumber);
 
-        // नवीन खाते तयार करा
         const account = new Account({
             userId,
             accountType,
@@ -42,10 +39,9 @@ const createAccount = async (req, res) => {
     } catch (error) {
         console.error('Create account error:', error);
         
-        // डुप्लिकेट की एरर आली तर
         if (error.code === 11000) {
             return res.status(400).json({ 
-                message: 'अकाउंट नंबर जनरेट करताना समस्या आली. कृपया पुन्हा प्रयत्न करा.' 
+                message: 'There was a problem generating the account number. Please try again.' 
             });
         }
         
@@ -53,7 +49,6 @@ const createAccount = async (req, res) => {
     }
 };
 
-// Approve Account 
 const approveAccount = async (req, res) => {
     try {
         const account = await Account.findById(req.params.accountId);
@@ -61,9 +56,9 @@ const approveAccount = async (req, res) => {
         if (account) {
             account.status = 'active';
             const updatedAccount = await account.save();
-            res.json({ message: 'खाते अप्रुव झाले', account: updatedAccount });
+            res.json({ message: 'Account approved', account: updatedAccount });
         } else {
-            res.status(404).json({ message: 'खाते सापडले नाही' });
+            res.status(404).json({ message: 'Account not f' });
         }
     } catch (error) {
         console.error('Approve account error:', error);
@@ -71,11 +66,10 @@ const approveAccount = async (req, res) => {
     }
 };
 
-// Get All Accounts
 const getMyAccounts = async (req, res) => {
     try {
         if (!req.user || !req.user._id) {
-            return res.status(401).json({ message: 'यूजर ओळखू न शकल्याने प्रवेश नाकारला' });
+            return res.status(401).json({ message: '' });
         }
         
         const accounts = await Account.find({ userId: req.user._id });
@@ -86,24 +80,21 @@ const getMyAccounts = async (req, res) => {
     }
 };
 
-// Delete Account
 const deleteAccount = async (req, res) => {
     try {
         const account = await Account.findById(req.params.accountId);
         
         if (!account) {
-            return res.status(404).json({ message: 'अकाउंट सापडले नाही' });
+            return res.status(404).json({ message: ' Account not fount' });
         }
 
-        // चेक करा की अकाउंटमध्ये बॅलन्स तर नाही?
         if (account.balance > 0) {
             return res.status(400).json({ 
-                message: 'या अकाउंटमध्ये पैसे आहेत. कृपया प्रथम पैसे काढा किंवा ट्रान्सफर करा.' 
+                message: ' ' 
             });
         }
 
-        // अकाउंट डिलीट करण्यापूर्वी त्याचे सर्व ट्रांझॅक्शन हटवायचे का?
-        // पर्याय 1: ट्रांझॅक्शन ही हटवा
+        
         await Transaction.deleteMany({
             $or: [
                 { fromAccount: account._id },
@@ -111,13 +102,10 @@ const deleteAccount = async (req, res) => {
             ]
         });
 
-        // पर्याय 2: ट्रांझॅक्शन ठेवायचे असतील तर ही लाइन कमेंट करा
-
-        // अकाउंट डिलीट करा
         await account.deleteOne();
 
         res.json({ 
-            message: 'अकाउंट यशस्वीरित्या डिलीट झाले',
+            message: 'Account Successfully created',
             deletedAccount: {
                 accountNumber: account.accountNumber,
                 accountType: account.accountType
@@ -130,7 +118,6 @@ const deleteAccount = async (req, res) => {
     }
 };
 
-// Search Account
 const searchAccounts = async (req, res) => {
     try {
         const { q } = req.query;
@@ -141,14 +128,12 @@ const searchAccounts = async (req, res) => {
 
         console.log('Searching accounts with query:', q);
 
-        // Search by account number or user name
         const accounts = await Account.find({
             $or: [
                 { accountNumber: { $regex: q, $options: 'i' } }
             ]
         }).populate('userId', 'name email profilePhoto');
 
-        // Also search by user name (this requires aggregation)
         const userSearchAccounts = await Account.aggregate([
             {
                 $lookup: {
@@ -180,7 +165,6 @@ const searchAccounts = async (req, res) => {
             }
         ]);
 
-        // Combine both results and remove duplicates
         const allAccounts = [...accounts, ...userSearchAccounts];
         const uniqueAccounts = Array.from(
             new Map(allAccounts.map(item => [item._id.toString(), item])).values()

@@ -13,6 +13,7 @@ import Header from './components/Header';
 import Loader from './components/Loader';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import Features from './pages/Features';
 
 // Admin Layout & Pages
 import AdminLayout from './admin/AdminLayout';
@@ -22,6 +23,8 @@ import PendingPage from './admin/pages/PendingPage';
 import DocumentsPage from './admin/pages/DocumentsPage';
 import AllAccountsPage from './admin/pages/AllAccountsPage';
 import { Suspense } from 'react';
+import About from './pages/About';
+import Contact from './pages/Contact';
 
 function App() {
   const { user, loading } = useAuth();
@@ -43,6 +46,10 @@ function App() {
       
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/features" element={<Features />} />
+                <Route path="/About" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+
         <Route path="/login" element={!user ? <Login /> : (
           user?.role === 'admin' ? <Navigate to="/admin" replace /> : <Navigate to="/dashboard" replace />
         )} />

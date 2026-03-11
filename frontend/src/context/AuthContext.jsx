@@ -14,7 +14,6 @@ export const AuthProvider = ({ children }) => {
         if (userInfo) {
             const parsedUser = JSON.parse(userInfo);
             setUser(parsedUser);
-            // axios डिफॉल्ट हेडर सेट करा
             axios.defaults.headers.common['Authorization'] = `Bearer ${parsedUser.token}`;
         }
         setLoading(false);
@@ -35,7 +34,7 @@ export const AuthProvider = ({ children }) => {
         } catch (error) {
             return { 
                 success: false, 
-                error: error.response?.data?.message || 'लॉगिन अयशस्वी' 
+                error: error.response?.data?.message || 'Login Unsuccessful' 
             };
         }
     };
@@ -51,7 +50,7 @@ export const AuthProvider = ({ children }) => {
         } catch (error) {
             return { 
                 success: false, 
-                error: error.response?.data?.message || 'रजिस्ट्रेशन अयशस्वी' 
+                error: error.response?.data?.message || 'Registration unsuccessful' 
             };
         }
     };

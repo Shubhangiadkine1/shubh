@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Menu, X, ChevronDown, LogOut, User, Settings, Home as HomeIcon, LogIn, SquareDashed, LayoutDashboard, UserRound, ShieldIcon, LockIcon } from 'lucide-react';
 
@@ -36,10 +36,10 @@ const Header = () => {
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex items-center space-x-8">
-                        <a href="#home" className="text-slate-700 hover:text-blue-600 transition-colors">Home</a>
-                        <a href="#features" className="text-slate-700 hover:text-blue-600 transition-colors">Features</a>
-                        <a href="#about" className="text-slate-700 hover:text-blue-600 transition-colors">About</a>
-                        <a href="#contact" className="text-slate-700 hover:text-blue-600 transition-colors">Contact</a>
+                        <Link to="/" className="text-slate-700 hover:text-blue-600 transition-colors">Home</Link>
+                        <Link to="/features" className="text-slate-700 hover:text-blue-600 transition-colors">Features</Link>
+                        <Link to="/about" className="text-slate-700 hover:text-blue-600 transition-colors">About</Link>
+                        <Link to="/contact" className="text-slate-700 hover:text-blue-600 transition-colors">Contact</Link>
 
                         {user ? (
                             <div className="relative">
